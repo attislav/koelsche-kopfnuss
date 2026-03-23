@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import {
   Wine,
   Coffee,
@@ -25,6 +26,9 @@ import {
   Clock,
   Award,
   Leaf,
+  Newspaper,
+  User,
+  Quote,
 } from "lucide-react";
 
 /* ───────────────────── Nav ───────────────────── */
@@ -40,6 +44,7 @@ function Navbar() {
 
   const links = [
     { label: "Über uns", href: "#ueber-uns" },
+    { label: "David Beil", href: "#david-beil" },
     { label: "Produkt", href: "#produkt" },
     { label: "Genuss", href: "#genuss" },
     { label: "Sortiment", href: "#sortiment" },
@@ -57,14 +62,25 @@ function Navbar() {
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <a
           href="#"
-          className="text-[#D4A44C] text-xl font-bold tracking-wider"
-          style={{ fontFamily: "'Playfair Display', serif" }}
+          className="flex items-center gap-3"
         >
-          Kölsche Kopfnuss
+          <Image
+            src="/images/logo-kopfnuss-einzigundartig.jpg"
+            alt="Kölsche Kopfnuss Logo"
+            width={40}
+            height={40}
+            className="rounded-full"
+          />
+          <span
+            className="text-[#D4A44C] text-xl font-bold tracking-wider"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            Kölsche Kopfnuss
+          </span>
         </a>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {links.map((l) => (
             <a
               key={l.href}
@@ -86,7 +102,7 @@ function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-[#D4A44C]"
+          className="lg:hidden text-[#D4A44C]"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menü"
         >
@@ -96,7 +112,7 @@ function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#0A0A0A]/98 backdrop-blur-md border-t border-[#D4A44C]/20 px-6 pb-6 pt-4 space-y-4">
+        <div className="lg:hidden bg-[#0A0A0A]/98 backdrop-blur-md border-t border-[#D4A44C]/20 px-6 pb-6 pt-4 space-y-4">
           {links.map((l) => (
             <a
               key={l.href}
@@ -154,12 +170,32 @@ function SectionHeading({ title, subtitle }) {
 function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background image */}
+      <Image
+        src="/images/lifestyle-koelsche-kopfnuss-2.jpg"
+        alt="Kölsche Kopfnuss Flasche mit Haselnüssen in atmosphärischer Beleuchtung"
+        fill
+        className="object-cover"
+        priority
+        quality={90}
+      />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/65" />
       {/* Radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#D4A44C08_0%,_transparent_70%)]" />
-      {/* Subtle grain */}
-      <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20viewBox%3D%220%200%20256%20256%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22noise%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.9%22%20numOctaves%3D%224%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23noise)%22%2F%3E%3C%2Fsvg%3E')]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#D4A44C10_0%,_transparent_70%)]" />
 
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        {/* Logo */}
+        <div className="mb-8 flex justify-center">
+          <Image
+            src="/images/logo-kopfnuss-einzigundartig.jpg"
+            alt="Kölsche Kopfnuss — Einzig und Artig"
+            width={120}
+            height={120}
+            className="rounded-full shadow-2xl shadow-black/50 ring-2 ring-[#D4A44C]/30"
+          />
+        </div>
+
         {/* Overline */}
         <p className="text-[#D4A44C]/80 tracking-[0.3em] uppercase text-xs md:text-sm mb-6">
           Haselnuss-Spirituose aus Köln
@@ -176,7 +212,7 @@ function Hero() {
         </h1>
 
         {/* Tagline */}
-        <p className="text-xl md:text-2xl text-gray-400 mb-3 italic">
+        <p className="text-xl md:text-2xl text-gray-300 mb-3 italic">
           &bdquo;Voll auf die Nuss&ldquo;
         </p>
         <p
@@ -187,14 +223,14 @@ function Hero() {
         </p>
 
         {/* Badges */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12 text-sm text-gray-400">
-          <span className="flex items-center gap-1.5 border border-[#D4A44C]/20 rounded-full px-4 py-1.5">
+        <div className="flex flex-wrap justify-center gap-4 mb-12 text-sm text-gray-300">
+          <span className="flex items-center gap-1.5 border border-[#D4A44C]/30 bg-black/30 backdrop-blur-sm rounded-full px-4 py-1.5">
             <Flame size={14} className="text-[#D4A44C]" /> 40% vol
           </span>
-          <span className="flex items-center gap-1.5 border border-[#D4A44C]/20 rounded-full px-4 py-1.5">
+          <span className="flex items-center gap-1.5 border border-[#D4A44C]/30 bg-black/30 backdrop-blur-sm rounded-full px-4 py-1.5">
             <Leaf size={14} className="text-[#D4A44C]" /> Natürliche Zutaten
           </span>
-          <span className="flex items-center gap-1.5 border border-[#D4A44C]/20 rounded-full px-4 py-1.5">
+          <span className="flex items-center gap-1.5 border border-[#D4A44C]/30 bg-black/30 backdrop-blur-sm rounded-full px-4 py-1.5">
             <MapPin size={14} className="text-[#D4A44C]" /> Köln / Pulheim
           </span>
         </div>
@@ -211,7 +247,7 @@ function Hero() {
           </a>
           <a
             href="#ueber-uns"
-            className="border border-[#D4A44C]/40 text-[#D4A44C] px-8 py-3.5 text-base font-semibold rounded hover:bg-[#D4A44C]/10 transition-all duration-300 flex items-center justify-center gap-2"
+            className="border border-[#D4A44C]/40 text-[#D4A44C] px-8 py-3.5 text-base font-semibold rounded hover:bg-[#D4A44C]/10 transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm"
           >
             Mehr erfahren <ChevronDown size={18} />
           </a>
@@ -237,23 +273,16 @@ function UeberUns() {
         />
 
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          {/* Image placeholder / decorative */}
+          {/* Image */}
           <div className="relative">
-            <div className="aspect-[4/5] rounded-lg bg-gradient-to-br from-[#1A1A1A] to-[#141414] border border-[#D4A44C]/10 flex items-center justify-center overflow-hidden">
-              <div className="text-center p-8">
-                <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-[#D4A44C]/10 flex items-center justify-center">
-                  <Wine size={56} className="text-[#D4A44C]" />
-                </div>
-                <p
-                  className="text-[#D4A44C] text-2xl font-semibold mb-2"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
-                >
-                  Seit 2015
-                </p>
-                <p className="text-gray-500 text-sm">
-                  Handcrafted in Köln
-                </p>
-              </div>
+            <div className="aspect-[4/5] rounded-lg overflow-hidden border border-[#D4A44C]/10">
+              <Image
+                src="/images/lifestyle-koelsche-kopfnuss.jpg"
+                alt="Kölsche Kopfnuss Lifestyle — Premium Haselnuss-Spirituose"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
             {/* Decorative corner accents */}
             <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 border-[#D4A44C]/30 rounded-tl-lg" />
@@ -317,6 +346,179 @@ function UeberUns() {
   );
 }
 
+/* ───────────────────── 2b. David Beil ───────────────────── */
+function DavidBeil() {
+  return (
+    <section id="david-beil" className="py-24 md:py-32 bg-[#141414] relative overflow-hidden">
+      {/* Background accent */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-[#D4A44C]/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <SectionHeading
+          title="David Beil"
+          subtitle="Der Kopf hinter der Kopfnuss"
+        />
+
+        <div className="grid md:grid-cols-5 gap-12 md:gap-16 items-start">
+          {/* David's photo - 2 cols */}
+          <div className="md:col-span-2">
+            <div className="relative">
+              <div className="aspect-[3/4] rounded-lg overflow-hidden border border-[#D4A44C]/20 shadow-2xl shadow-black/40">
+                <Image
+                  src="/images/david-beil.jpg"
+                  alt="David Beil — Gründer der Kölsche Kopfnuss, auf dem Weihnachtsmarkt"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                />
+              </div>
+              {/* Name overlay */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 rounded-b-lg">
+                <p
+                  className="text-[#D4A44C] text-xl font-bold"
+                  style={{ fontFamily: "'Playfair Display', serif" }}
+                >
+                  David Beil
+                </p>
+                <p className="text-gray-300 text-sm">Gründer & Inhaber seit 2015</p>
+              </div>
+            </div>
+
+            {/* Quick facts below photo */}
+            <div className="mt-6 space-y-3">
+              <div className="flex items-center gap-3 text-sm">
+                <MapPin size={16} className="text-[#D4A44C] shrink-0" />
+                <span className="text-gray-400">Pulheim bei Köln</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <Clock size={16} className="text-[#D4A44C] shrink-0" />
+                <span className="text-gray-400">Ein-Mann-Betrieb seit 2015</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <Heart size={16} className="text-[#D4A44C] shrink-0" />
+                <span className="text-gray-400">Herz, Seele & Köpfchen</span>
+              </div>
+            </div>
+          </div>
+
+          {/* David's story - 3 cols */}
+          <div className="md:col-span-3 space-y-6">
+            {/* Quote */}
+            <div className="bg-[#0A0A0A] border-l-4 border-[#D4A44C] rounded-r-lg p-6 mb-8">
+              <Quote size={24} className="text-[#D4A44C]/40 mb-2" />
+              <p
+                className="text-gray-200 text-lg italic leading-relaxed"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Die Idee zur Kölschen Kopfnuss wurde an einem lebhaften Abend in meiner Lieblingskneipe geboren — in einem der lebendigsten Veedel Kölns.
+              </p>
+              <p className="text-[#D4A44C] text-sm mt-3 font-medium">— David Beil</p>
+            </div>
+
+            <p className="text-gray-300 text-lg leading-relaxed">
+              David Beil ist ein junger Unternehmer aus{" "}
+              <span className="text-[#D4A44C] font-medium">Pulheim bei Köln</span>,
+              der seit 2015 als Ein-Mann-Betrieb die Kölsche Kopfnuss produziert und
+              vertreibt. Was als spontane Idee begann, wurde schnell zu einer Berufung:
+              Er wollte eine Spirituose schaffen, die echtes{" "}
+              <span className="text-[#D4A44C] font-medium">Kölsch Lebensgefühl</span>{" "}
+              verkörpert — authentisch, ehrlich und mit Charakter.
+            </p>
+
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Seinen Start machte David auf dem{" "}
+              <span className="text-[#D4A44C] font-medium">
+                Weihnachtsmarkt am Rheinauhafen
+              </span>{" "}
+              und am{" "}
+              <span className="text-[#D4A44C] font-medium">Schokoladenmuseum</span>{" "}
+              in Köln. Neben der Kopfnuss bot er dort auch sein{" "}
+              <span className="text-[#D4A44C] font-medium">&bdquo;Kölsches Handbrot&ldquo;</span>{" "}
+              an — ein Kräuterteig mit Champignons oder Gouda und Speck, der schnell
+              zum Publikumsliebling wurde.
+            </p>
+
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Doch die Kölsche Kopfnuss war von Anfang an sein Herzstück. David steckte{" "}
+              <span className="text-[#D4A44C] font-medium">Herz, Seele und Köpfchen</span>{" "}
+              in die Entwicklung. Er arbeitet ausschließlich mit{" "}
+              <span className="text-[#D4A44C] font-medium">deutschen Produzenten</span>{" "}
+              zusammen und fertigt jede Charge in kleinen Auflagen mit einem regionalen
+              Brennmeister — Qualität statt Quantität, ohne Kompromisse.
+            </p>
+
+            <GoldDivider />
+
+            {/* Press mentions */}
+            <div className="bg-[#0A0A0A] border border-[#D4A44C]/10 rounded-lg p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <Newspaper size={18} className="text-[#D4A44C]" />
+                <h4 className="text-white font-semibold text-sm uppercase tracking-wider">
+                  Bekannt aus der Presse
+                </h4>
+              </div>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {[
+                  {
+                    name: "Kölner Stadt-Anzeiger",
+                    year: "2015",
+                    desc: "Porträt über den jungen Gründer aus Pulheim",
+                  },
+                  {
+                    name: "Kölnische Rundschau",
+                    year: "",
+                    desc: "Bericht über die Haselnuss-Spirituose aus Köln",
+                  },
+                  {
+                    name: "Bringsl",
+                    year: "",
+                    desc: "Produzenten-Porträt über Kölsche Kopfnuss",
+                  },
+                ].map((press) => (
+                  <div
+                    key={press.name}
+                    className="bg-[#141414] border border-[#D4A44C]/10 rounded p-4"
+                  >
+                    <p className="text-[#D4A44C] font-semibold text-sm mb-1">
+                      {press.name}
+                      {press.year && (
+                        <span className="text-gray-500 font-normal ml-1">
+                          ({press.year})
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-gray-400 text-xs leading-relaxed">
+                      {press.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Values */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+              {[
+                { icon: Award, label: "Kleine Batches", sub: "Qualität first" },
+                { icon: MapPin, label: "100% Regional", sub: "Deutsche Produzenten" },
+                { icon: Leaf, label: "Natürlich", sub: "Keine Zusätze" },
+                { icon: User, label: "Ein-Mann-Betrieb", sub: "Persönlich & echt" },
+              ].map((item) => (
+                <div key={item.label} className="text-center">
+                  <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-[#D4A44C]/10 flex items-center justify-center">
+                    <item.icon size={20} className="text-[#D4A44C]" />
+                  </div>
+                  <p className="text-white text-xs font-medium">{item.label}</p>
+                  <p className="text-gray-500 text-xs">{item.sub}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────────────────── 3. Das Produkt ───────────────────── */
 function Produkt() {
   const features = [
@@ -356,18 +558,56 @@ function Produkt() {
           subtitle="40% vol — Haselnuss-Spirituose"
         />
 
-        {/* Central description */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="text-gray-300 text-lg leading-relaxed">
-            Die Kölsche Kopfnuss verbindet feinstes Weizendestillat mit
-            dem intensiven Aroma gerösteter Haselnüsse. Noten von{" "}
-            <span className="text-[#D4A44C]">Schokolade</span>,{" "}
-            <span className="text-[#D4A44C]">Nougat</span> und{" "}
-            <span className="text-[#D4A44C]">Karamell</span> sorgen für
-            ein unvergleichliches Geschmackserlebnis. Hergestellt in
-            Kleinauflagen mit ausschließlich natürlichen Zutaten — aus
-            Köln, für die Welt.
-          </p>
+        {/* Product hero: bottle + description */}
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+          {/* Bottle image */}
+          <div className="flex justify-center">
+            <div className="relative w-64 md:w-80">
+              <Image
+                src="/images/bottle-500ml-leniundhans.png"
+                alt="Kölsche Kopfnuss 500ml Flasche — Premium Haselnuss-Spirituose"
+                width={400}
+                height={600}
+                className="drop-shadow-[0_20px_40px_rgba(212,164,76,0.15)]"
+                priority
+              />
+            </div>
+          </div>
+
+          {/* Description */}
+          <div>
+            <p className="text-gray-300 text-lg leading-relaxed mb-6">
+              Die Kölsche Kopfnuss verbindet feinstes Weizendestillat mit
+              dem intensiven Aroma gerösteter Haselnüsse. Noten von{" "}
+              <span className="text-[#D4A44C]">Schokolade</span>,{" "}
+              <span className="text-[#D4A44C]">Nougat</span> und{" "}
+              <span className="text-[#D4A44C]">Karamell</span> sorgen für
+              ein unvergleichliches Geschmackserlebnis.
+            </p>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Hergestellt in Kleinauflagen mit ausschließlich natürlichen
+              Zutaten — aus Köln, für die Welt. Jede Flasche wird mit Sorgfalt
+              und Leidenschaft von Hand abgefüllt.
+            </p>
+
+            {/* Tasting notes inline */}
+            <div className="flex flex-wrap gap-3 mt-8">
+              {[
+                "Geröstete Haselnuss",
+                "Schokolade",
+                "Nougat",
+                "Karamell",
+                "Vanille",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="border border-[#D4A44C]/30 text-[#D4A44C] text-sm px-4 py-1.5 rounded-full"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Feature cards */}
@@ -410,16 +650,10 @@ function Produkt() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {[
-              "Geröstete Haselnuss",
-              "Schokolade",
-              "Nougat",
-              "Karamell",
-              "Vanille",
-            ].map((tag) => (
+            {["Nussig-warm", "Samtig-weich", "Karamell-süß", "Vollmundig", "Langanhaltend"].map((tag) => (
               <span
                 key={tag}
-                className="border border-[#D4A44C]/30 text-[#D4A44C] text-sm px-4 py-1.5 rounded-full"
+                className="bg-[#D4A44C]/10 text-[#D4A44C] text-sm px-4 py-1.5 rounded-full"
               >
                 {tag}
               </span>
@@ -514,7 +748,7 @@ function Sortiment() {
       size: "40 ml",
       price: "4,95 €",
       desc: "Der perfekte Probierer. Ideal als Mitbringsel oder zum Kennenlernen.",
-      icon: Droplets,
+      image: "/images/bottle-40ml-mini.png",
       highlight: false,
     },
     {
@@ -522,7 +756,7 @@ function Sortiment() {
       size: "200 ml",
       price: "14,95 €",
       desc: "Die beliebte Größe für den persönlichen Genuss zu Hause.",
-      icon: Wine,
+      image: "/images/bottle-200ml.jpg",
       highlight: false,
     },
     {
@@ -530,7 +764,7 @@ function Sortiment() {
       size: "500 ml",
       price: "24,95 €",
       desc: "Für wahre Liebhaber und gesellige Abende. Unser Bestseller.",
-      icon: Star,
+      image: "/images/bottle-500ml-rheinspirits.jpg",
       highlight: true,
     },
   ];
@@ -540,11 +774,13 @@ function Sortiment() {
       name: "Kamelle",
       desc: "Haselnuss-Bonbons mit Kölsche Kopfnuss Geschmack — perfekt als Mitbringsel.",
       icon: CandyCane,
+      image: "/images/kamelle.jpg",
     },
     {
       name: "Geschenkset",
       desc: "Flasche, Shotgläser und mehr — liebevoll verpackt für besondere Anlässe.",
       icon: Gift,
+      image: "/images/geschenkset.jpg",
     },
   ];
 
@@ -575,10 +811,14 @@ function Sortiment() {
                 </div>
               )}
 
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-[#D4A44C]/10 flex items-center justify-center group-hover:bg-[#D4A44C]/20 transition-colors duration-500">
-                <p.icon
-                  size={36}
-                  className="text-[#D4A44C]"
+              {/* Product image */}
+              <div className="relative w-full h-48 mb-6 flex items-center justify-center">
+                <Image
+                  src={p.image}
+                  alt={`Kölsche Kopfnuss ${p.name} — ${p.size}`}
+                  width={160}
+                  height={192}
+                  className="object-contain max-h-48 group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
@@ -621,21 +861,34 @@ function Sortiment() {
           {extras.map((e) => (
             <div
               key={e.name}
-              className="bg-[#141414] border border-[#D4A44C]/10 rounded-lg p-6 flex items-center gap-6 hover:border-[#D4A44C]/25 transition-all duration-500 group"
+              className="bg-[#141414] border border-[#D4A44C]/10 rounded-lg overflow-hidden hover:border-[#D4A44C]/25 transition-all duration-500 group"
             >
-              <div className="shrink-0 w-16 h-16 rounded-lg bg-[#D4A44C]/10 flex items-center justify-center group-hover:bg-[#D4A44C]/20 transition-colors duration-500">
-                <e.icon size={30} className="text-[#D4A44C]" />
+              {/* Extra image */}
+              <div className="relative h-48 w-full overflow-hidden">
+                <Image
+                  src={e.image}
+                  alt={`Kölsche Kopfnuss ${e.name}`}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] to-transparent" />
               </div>
-              <div>
-                <h3
-                  className="text-white text-lg font-semibold mb-1"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
-                >
-                  {e.name}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {e.desc}
-                </p>
+              <div className="p-6 flex items-start gap-5">
+                <div className="shrink-0 w-14 h-14 rounded-lg bg-[#D4A44C]/10 flex items-center justify-center group-hover:bg-[#D4A44C]/20 transition-colors duration-500">
+                  <e.icon size={28} className="text-[#D4A44C]" />
+                </div>
+                <div>
+                  <h3
+                    className="text-white text-lg font-semibold mb-1"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
+                    {e.name}
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {e.desc}
+                  </p>
+                </div>
               </div>
             </div>
           ))}
@@ -665,12 +918,21 @@ function Footer() {
         <div className="grid md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
-            <h3
-              className="text-[#D4A44C] text-2xl font-bold mb-4"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              Kölsche Kopfnuss
-            </h3>
+            <div className="flex items-center gap-3 mb-4">
+              <Image
+                src="/images/logo-kopfnuss-einzigundartig.jpg"
+                alt="Kölsche Kopfnuss Logo"
+                width={36}
+                height={36}
+                className="rounded-full"
+              />
+              <h3
+                className="text-[#D4A44C] text-2xl font-bold"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Kölsche Kopfnuss
+              </h3>
+            </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Premium Haselnuss-Spirituose aus Köln. Handgemacht in
               Kleinauflagen seit 2015 — mit Leidenschaft und
@@ -739,6 +1001,7 @@ function Footer() {
             <ul className="space-y-3">
               {[
                 { label: "Über uns", href: "#ueber-uns" },
+                { label: "David Beil", href: "#david-beil" },
                 { label: "Das Produkt", href: "#produkt" },
                 { label: "Genuss-Tipps", href: "#genuss" },
                 { label: "Sortiment", href: "#sortiment" },
@@ -792,6 +1055,7 @@ export default function Home() {
       <main>
         <Hero />
         <UeberUns />
+        <DavidBeil />
         <Produkt />
         <Genuss />
         <Sortiment />
